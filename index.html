@@ -59,22 +59,23 @@
       border: 2px solid #FFD700;
       animation: pulseRing 1.5s infinite;
     }
-    @keyframes royalEntrance {
-      0% { transform: scale(0.2) translateY(60px); opacity: 0; }
-      18% { transform: scale(1.08) translateY(-6px); opacity: 1; }
-      28% { transform: scale(1) translateY(0); opacity: 1; }
-      82% { transform: scale(1) translateY(0); opacity: 1; }
-      100% { transform: scale(0.85) translateY(-30px); opacity: 0; }
+    @keyframes royalBannerFade {
+      0% { transform: translateY(20px) scale(0.9); opacity: 0; }
+      15% { transform: translateY(0) scale(1); opacity: 1; }
+      85% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-15px) scale(0.95); opacity: 0; }
     }
-    @keyframes floatSparkle {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.05); }
+    .gift-banner-anim {
+      animation: royalBannerFade 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .gift-stage {
-      animation: royalEntrance 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    @keyframes targetHitPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.95); }
+      50% { transform: scale(1.25); box-shadow: 0 0 25px 10px rgba(255, 215, 0, 0.8); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
     }
-    .gift-float {
-      animation: floatSparkle 1.4s ease-in-out infinite;
+    .mic-gift-hit {
+      animation: targetHitPulse 1s ease-out 2;
+      border-color: #FFD700 !important;
     }
     ::-webkit-scrollbar {
       display: none;
@@ -365,7 +366,7 @@
       </nav>
     </div>
 
-    <!-- ==================== 4. نافذة إنشاء غرفة صوتية متكاملة ==================== -->
+    <!-- ==================== 4. نافذة إنشاء غرفة صوتية ==================== -->
     <div id="create-room-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="royal-card w-full max-w-sm rounded-3xl p-5 relative max-h-[90dvh] overflow-y-auto">
         <button onclick="closeCreateRoomModal()" class="absolute top-4 left-4 text-purple-300 text-lg font-bold">✕</button>
@@ -377,7 +378,6 @@
             <input id="new-room-title" type="text" placeholder="مثال: ديوانية الملوك والأحباب..." class="w-full bg-[#16062C] border border-[#F5B82E]/40 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-[#FFD700]" />
           </div>
 
-          <!-- نوع الغرفة: عامة أو خاصة -->
           <div>
             <label class="block text-xs font-bold text-[#FFD700] mb-1">خصوصية الغرفة:</label>
             <div class="grid grid-cols-2 gap-2">
@@ -393,7 +393,6 @@
             </div>
           </div>
 
-          <!-- اختيار عدد المايكات -->
           <div>
             <label class="block text-xs font-bold text-[#FFD700] mb-1">عدد المايكات في الغرفة:</label>
             <div class="grid grid-cols-5 gap-1.5">
@@ -429,15 +428,17 @@
         <img id="room-bg-image" src="welcome_bg.png.png" class="w-full h-full object-cover opacity-15" />
       </div>
 
-      <!-- موكب الهدية الاحتفالي في منتصف الشاشة -->
-      <div id="gift-overlay" class="hidden absolute inset-0 z-40 pointer-events-none flex flex-col items-center justify-center px-4">
-        <div id="gift-anim-box" class="gift-stage relative w-full max-w-xs rounded-3xl p-5 text-center bg-gradient-to-b from-[#330F63]/95 via-[#1B0638]/95 to-[#120326]/95 border-2 border-[#FFD700] shadow-[0_0_45px_rgba(255,215,0,0.55)]">
-          <div class="absolute -top-3 left-1/2 -translate-x-1/2 gold-gradient text-[#1A0833] text-[10px] font-black px-3 py-0.5 rounded-full shadow">
-            ✨ هدية ملكية ✨
+      <!-- طبقة مسار طيران الهدايا بين المايكات (Flying Gift Trajectory Layer) -->
+      <div id="flying-gift-layer" class="absolute inset-0 z-50 pointer-events-none overflow-hidden"></div>
+
+      <!-- إشعار علوي أنيق يوضح مسار الهدية (من مايك X إلى مايك Y) -->
+      <div id="gift-banner-overlay" class="hidden absolute top-16 inset-x-3 z-40 pointer-events-none flex justify-center">
+        <div id="gift-banner-card" class="gift-banner-anim flex items-center gap-2.5 bg-gradient-to-l from-[#3B1073]/95 via-[#220742]/95 to-[#3B1073]/95 border border-[#FFD700] rounded-full px-4 py-1.5 shadow-[0_0_25px_rgba(255,215,0,0.5)]">
+          <div id="gift-banner-icon" class="w-8 h-8 flex items-center justify-center shrink-0"></div>
+          <div class="text-right">
+            <p id="gift-banner-route" class="text-[11px] font-black text-white leading-tight"></p>
+            <p id="gift-banner-title" class="text-[10px] font-bold text-[#FFD700] leading-tight"></p>
           </div>
-          <div id="gift-anim-svg" class="w-24 h-24 mx-auto my-2 flex items-center justify-center gift-float"></div>
-          <p id="gift-anim-sender" class="text-xs font-extrabold text-purple-200"></p>
-          <p id="gift-anim-text" class="text-base font-black gold-text mt-0.5"></p>
         </div>
       </div>
 
@@ -462,7 +463,6 @@
           </div>
         </div>
 
-        <!-- أزرار الإعدادات والخروج -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button onclick="openRoomSettings()" class="w-8 h-8 rounded-full bg-[#2A0D4E] border border-[#FFD700]/40 text-[#FFD700] flex items-center justify-center text-sm active:scale-90 transition" title="إعدادات الغرفة">
             ⚙️
@@ -473,11 +473,9 @@
         </div>
       </div>
 
-      <!-- منطقة المايكات الديناميكية (المضيف + 5 أو 10 أو 15 أو 20 أو 25 مايك) -->
+      <!-- منطقة المايكات الديناميكية -->
       <div class="relative z-10 px-2.5 py-2 flex flex-col items-center shrink-0 max-h-[48dvh] overflow-y-auto">
-        <!-- مايك المالك -->
         <div id="host-mic-slot" class="mb-2 flex flex-col items-center"></div>
-        <!-- شبكة المايكات المتغيرة -->
         <div id="guest-mics-grid" class="w-full grid grid-cols-5 gap-y-2 gap-x-1"></div>
       </div>
 
@@ -497,7 +495,7 @@
           🎙️
         </button>
 
-        <button onclick="openGiftModal()" class="w-10 h-10 rounded-full gold-gradient text-[#1A0833] flex items-center justify-center shadow-lg gold-glow active:scale-90 transition">
+        <button id="room-gift-btn" onclick="openGiftModal()" class="w-10 h-10 rounded-full gold-gradient text-[#1A0833] flex items-center justify-center shadow-lg gold-glow active:scale-90 transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20 7h-2.18A3 3 0 0 0 15 3a2.98 2.98 0 0 0-3 2.02A2.98 2.98 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v3a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2Zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 2-1ZM9 5a1 1 0 0 1 2 1v1H9a1 1 0 1 1 0-2Zm2 15H6v-7h5v7Zm7 0h-5v-7h5v7Z"/>
           </svg>
@@ -512,7 +510,6 @@
             <button onclick="closeRoomSettings()" class="w-7 h-7 rounded-full bg-white/10 text-purple-200 text-xs font-bold">✕</button>
           </div>
 
-          <!-- 1. تعديل اسم الغرفة -->
           <div>
             <label class="block text-xs font-bold text-[#FFD700] mb-1">اسم الغرفة:</label>
             <div class="flex gap-2">
@@ -521,7 +518,6 @@
             </div>
           </div>
 
-          <!-- 2. خصوصية الغرفة (عامة / خاصة برمز) -->
           <div>
             <label class="block text-xs font-bold text-[#FFD700] mb-1.5">نوع الغرفة (عامة / خاصة):</label>
             <div class="grid grid-cols-2 gap-2">
@@ -538,7 +534,6 @@
             </div>
           </div>
 
-          <!-- 3. تغيير عدد المايكات (5 - 10 - 15 - 20 - 25) -->
           <div>
             <label class="block text-xs font-bold text-[#FFD700] mb-1.5">عدد المايكات في الغرفة:</label>
             <div class="grid grid-cols-5 gap-2">
@@ -550,18 +545,17 @@
             </div>
           </div>
 
-          <!-- 4. تغيير خلفية الغرفة -->
           <div>
             <label class="block text-xs font-bold text-[#FFD700] mb-1.5">خلفية الغرفة:</label>
             <div class="grid grid-cols-3 gap-2" id="room-themes-grid"></div>
           </div>
-
         </div>
       </div>
 
       <!-- ==================== صندوق الهدايا الـ 3D الفخم ==================== -->
       <div id="gift-modal" class="hidden absolute inset-x-0 bottom-0 z-30 bg-gradient-to-b from-[#1E083B] to-[#110324] backdrop-blur-xl border-t-2 border-[#FFD700]/60 rounded-t-3xl p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.8)]">
         
+        <!-- اختيار المايك أو الشخص المستلم -->
         <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-purple-500/20">
           <div class="flex items-center gap-1.5 overflow-x-auto" id="gift-recipients-bar"></div>
           <button onclick="closeGiftModal()" class="w-7 h-7 rounded-full bg-white/10 text-purple-200 text-xs font-bold shrink-0 flex items-center justify-center">✕</button>
@@ -605,7 +599,6 @@
     let currentBanner = 0;
     let currentUser = null;
 
-    // خلفيات الغرف الملكية المتاحة للتغيير من الإعدادات
     const ROOM_THEMES = [
       { id: 'queen', name: 'الملكة حكاوي', bgClass: 'from-[#230945] via-[#130426] to-[#090212]', img: 'welcome_bg.png.png', previewBg: 'bg-gradient-to-br from-[#4A148C] to-[#1A0536]' },
       { id: 'royalGold', name: 'القصر الذهبي', bgClass: 'from-[#3D2606] via-[#1F1104] to-[#0D0502]', img: '', previewBg: 'bg-gradient-to-br from-[#B8860B] to-[#2B1803]' },
@@ -615,7 +608,6 @@
       { id: 'midnightBlue', name: 'سماء الليل', bgClass: 'from-[#0B1D4D] via-[#0B0D2E] to-[#050514]', img: '', previewBg: 'bg-gradient-to-br from-[#1D4ED8] to-[#0A0F2C]' }
     ];
 
-    // أيقونات الهدايا الـ 3D
     const GIFT_SVGS = {
       rubyHeart: `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(255,40,120,0.65)]"><defs><linearGradient id="rubyG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF7EB3"/><stop offset="50%" stop-color="#FF1E56"/><stop offset="100%" stop-color="#8A0032"/></linearGradient></defs><path d="M32 56C32 56 8 40 8 22C8 14 14 8 22 8C26.5 8 30.2 10.2 32 13.5C33.8 10.2 37.5 8 42 8C50 8 56 14 56 22C56 40 32 56 32 56Z" fill="url(#rubyG)" stroke="#FFD700" stroke-width="2.5"/><polygon points="32,16 20,24 32,48 44,24" fill="#FFFFFF" fill-opacity="0.22"/></svg>`,
       goldRose: `<svg viewBox="0 0 64 64" class="w-11 h-11 drop-shadow-[0_4px_10px_rgba(255,215,0,0.6)]"><defs><linearGradient id="roseG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFF099"/><stop offset="50%" stop-color="#FFB703"/><stop offset="100%" stop-color="#B87400"/></linearGradient></defs><path d="M32 34V58" stroke="#2EC4B6" stroke-width="3.5" stroke-linecap="round"/><path d="M32 46C24 46 20 40 20 40C20 40 26 38 32 43" fill="#2EC4B6"/><path d="M18 22C18 13 24 8 32 8C40 8 46 13 46 22C46 30 39 35 32 35C25 35 18 30 18 22Z" fill="url(#roseG)"/></svg>`,
@@ -641,9 +633,9 @@
     let activeGiftTab = 'standard';
     let selectedGiftId = 'heart';
     let giftMultiplier = 1;
-    let selectedRecipientName = 'المالك';
+    // المستلم المستهدف: { type: 'host' | 'mic', index: number, name: string, label: string }
+    let selectedTarget = { type: 'host', index: 0, name: 'المالك', label: 'المالك' };
 
-    // إعدادات إنشاء الغرفة الجديدة
     let createPrivacy = 'public';
     let createMicCount = 10;
 
@@ -895,13 +887,8 @@
       renderRooms(cat);
     }
 
-    function openCreateRoomModal() {
-      document.getElementById('create-room-modal').classList.remove('hidden');
-    }
-
-    function closeCreateRoomModal() {
-      document.getElementById('create-room-modal').classList.add('hidden');
-    }
+    function openCreateRoomModal() { document.getElementById('create-room-modal').classList.remove('hidden'); }
+    function closeCreateRoomModal() { document.getElementById('create-room-modal').classList.add('hidden'); }
 
     function setCreatePrivacy(type) {
       createPrivacy = type;
@@ -970,12 +957,12 @@
       enterRoom(roomId);
     }
 
-    // ==================== إدارة الغرفة من الداخل والمايكات ====================
+    // ==================== إدارة الغرفة والمايكات ====================
     function buildMicArray(count) {
       const arr = [];
       for (let i = 0; i < count; i++) {
-        if (i === 0) arr.push({ user: { name: 'سارة', avatar: '🦋' }, muted: false, locked: false });
-        else if (i === 1) arr.push({ user: { name: 'أحمد', avatar: '🦁' }, muted: true, locked: false });
+        if (i === 1) arr.push({ user: { name: 'سارة', avatar: '🦋' }, muted: false, locked: false });
+        else if (i === 2) arr.push({ user: { name: 'أحمد', avatar: '🦁' }, muted: true, locked: false });
         else arr.push({ user: null, muted: false, locked: false });
       }
       return arr;
@@ -1008,7 +995,7 @@
       const msgList = document.getElementById('room-messages-list');
       msgList.innerHTML = `
         <div class="bg-[#2A0D4E]/80 border border-[#FFD700]/30 rounded-2xl px-3 py-1.5 text-[11px] text-[#FFD700]">
-          👑 مرحباً بك في <b>${activeRoom.title}</b> (${activeRoom.privacy === 'private' ? 'غرفة خاصة 🔒' : 'غرفة عامة 🌍'}) • عدد المايكات: ${activeRoom.micCount}
+          👑 مرحباً بك في <b>${activeRoom.title}</b> • اضغط على مايك رقم 1 للصعود وجرب إرسال هدية لأي مايك!
         </div>
         <div class="bg-black/40 rounded-xl px-3 py-1 text-[11px] text-purple-200">
           ✨ انضم <b>${currentUser.name}</b> إلى الغرفة
@@ -1036,17 +1023,19 @@
 
     function renderMics() {
       const count = micSlots.length;
-      const isCompact = count >= 15; // تصغير حجم الدوائر تلقائياً عند 15 أو 20 أو 25 مايك
+      const isCompact = count >= 15;
 
+      // مايك المالك (id="mic-node-host")
       const hostSlot = document.getElementById('host-mic-slot');
       hostSlot.innerHTML = `
-        <div class="relative ${isCompact ? 'w-12 h-12 text-2xl' : 'w-14 h-14 text-3xl'} rounded-full p-1 gold-gradient gold-glow mic-speaking flex items-center justify-center bg-[#1A0733]">
+        <div id="mic-node-host" class="relative ${isCompact ? 'w-12 h-12 text-2xl' : 'w-14 h-14 text-3xl'} rounded-full p-1 gold-gradient gold-glow mic-speaking flex items-center justify-center bg-[#1A0733] transition-transform">
           ${activeRoom.host.avatar}
           <span class="absolute -bottom-1 bg-[#FFD700] text-[#1A0833] text-[8px] font-black px-1.5 rounded-full">المالك</span>
         </div>
         <span class="text-[11px] font-extrabold text-white mt-1">${activeRoom.host.name}</span>
       `;
 
+      // شبكة المايكات (id="mic-node-0" .. "mic-node-24")
       const grid = document.getElementById('guest-mics-grid');
       grid.className = 'w-full grid grid-cols-5 gap-y-2 gap-x-1';
 
@@ -1054,12 +1043,14 @@
       const emptyIconSize = isCompact ? 'w-10 h-10 text-xs' : 'w-11 h-11 text-sm';
 
       grid.innerHTML = micSlots.map((slot, index) => {
+        const micNum = index + 1;
         if (slot.user) {
           const isMe = slot.user.id === currentUser.id;
           return `
             <div onclick="handleMicClick(${index})" class="flex flex-col items-center cursor-pointer">
-              <div class="relative ${circleSize} rounded-full p-[1.5px] ${slot.muted ? 'bg-purple-500/40' : 'gold-gradient mic-speaking'} flex items-center justify-center bg-[#1C0736]">
+              <div id="mic-node-${index}" class="relative ${circleSize} rounded-full p-[1.5px] ${slot.muted ? 'bg-purple-500/40' : 'gold-gradient mic-speaking'} flex items-center justify-center bg-[#1C0736] transition-transform">
                 ${slot.user.avatar}
+                <span class="absolute -top-1 -left-1 bg-[#140526] border border-[#FFD700]/60 text-[#FFD700] text-[8px] font-black w-3.5 h-3.5 rounded-full flex items-center justify-center">${micNum}</span>
                 ${slot.muted ? '<span class="absolute -bottom-1 -right-1 bg-red-600 text-white text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center">🔇</span>' : ''}
               </div>
               <span class="text-[9px] font-bold ${isMe ? 'text-[#FFD700]' : 'text-purple-100'} mt-0.5 truncate max-w-[54px]">${slot.user.name}</span>
@@ -1068,10 +1059,10 @@
         } else {
           return `
             <div onclick="handleMicClick(${index})" class="flex flex-col items-center cursor-pointer active:scale-90 transition">
-              <div class="${emptyIconSize} rounded-full bg-[#240B44]/80 border border-dashed border-[#F5B82E]/40 flex items-center justify-center text-purple-300">
+              <div id="mic-node-${index}" class="${emptyIconSize} rounded-full bg-[#240B44]/80 border border-dashed border-[#F5B82E]/40 flex items-center justify-center text-purple-300 transition-transform">
                 ${slot.locked ? '🔒' : '🎙️'}
               </div>
-              <span class="text-[9px] text-purple-300/70 mt-0.5">${index + 1}</span>
+              <span class="text-[9px] text-purple-300/70 mt-0.5">مايك ${micNum}</span>
             </div>
           `;
         }
@@ -1083,7 +1074,7 @@
       if (slot.locked) return alert('هذا المايك مقفل');
 
       if (slot.user && slot.user.id === currentUser.id) {
-        if (confirm('هل تريد النزول من المايك؟')) {
+        if (confirm('هل تريد النزول من مايك ' + (index + 1) + '؟')) {
           micSlots[index].user = null;
           renderMics();
         }
@@ -1097,9 +1088,15 @@
         micSlots[index].user = currentUser;
         micSlots[index].muted = isSelfMuted;
         renderMics();
-        appendSystemChat(`🎙️ صعد <b>${currentUser.name}</b> على المايك رقم ${index + 1}`);
+        appendSystemChat(`🎙️ صعد <b>${currentUser.name}</b> على <b class="text-[#FFD700]">مايك ${index + 1}</b>`);
       } else {
-        alert('المايك مشغول حالياً بواسطة ' + slot.user.name);
+        // لو المايك مشغول بشخص تاني، افتح صندوق الهدايا موجه للمايك ده مباشرة!
+        openGiftModalForTarget({
+          type: 'mic',
+          index: index,
+          name: slot.user.name,
+          label: `مايك ${index + 1} (${slot.user.name})`
+        });
       }
     }
 
@@ -1126,12 +1123,9 @@
       document.getElementById('room-settings-modal').classList.remove('hidden');
     }
 
-    function closeRoomSettings() {
-      document.getElementById('room-settings-modal').classList.add('hidden');
-    }
+    function closeRoomSettings() { document.getElementById('room-settings-modal').classList.add('hidden'); }
 
     function updateSettingsModalUI() {
-      // تحديث أزرار الخصوصية
       const pubBtn = document.getElementById('set-public-btn');
       const privBtn = document.getElementById('set-private-btn');
       const passArea = document.getElementById('settings-password-area');
@@ -1146,7 +1140,6 @@
         passArea.classList.remove('hidden');
       }
 
-      // تحديث أزرار عدد المايكات (5, 10, 15, 20, 25)
       document.querySelectorAll('.set-mic-btn').forEach(btn => {
         const c = parseInt(btn.getAttribute('data-count'));
         if (c === activeRoom.micCount) {
@@ -1156,7 +1149,6 @@
         }
       });
 
-      // عرض شبكة الخلفيات
       const themesGrid = document.getElementById('room-themes-grid');
       themesGrid.innerHTML = ROOM_THEMES.map(t => {
         const isSelected = (activeRoom.themeId || 'queen') === t.id;
@@ -1188,7 +1180,7 @@
       } else {
         if (!activeRoom.password) activeRoom.password = '1234';
         activeRoom.desc = 'غرفة خاصة محمية برمز';
-        appendSystemChat(`🔒 تم تحويل الغرفة إلى <b class="text-[#FFD700]">غرفة خاصة</b> (الرمز الافتراضي: ${activeRoom.password})`);
+        appendSystemChat(`🔒 تم تحويل الغرفة إلى <b class="text-[#FFD700]">غرفة خاصة</b> (الرمز: ${activeRoom.password})`);
       }
       updateRoomHeaderUI();
       updateSettingsModalUI();
@@ -1206,7 +1198,6 @@
       if (activeRoom.micCount === newCount) return;
       activeRoom.micCount = newCount;
 
-      // الحفاظ على المستخدمين الموجودين على المايكات قدر الإمكان
       const currentUsers = micSlots.filter(s => s.user).map(s => s.user);
       const newSlots = [];
       for (let i = 0; i < newCount; i++) {
@@ -1232,7 +1223,7 @@
       appendSystemChat(`🎨 تم تغيير خلفية الغرفة إلى <b class="text-[#FFD700]">${theme.name}</b>`);
     }
 
-    // ==================== الدردشة والهدايا ====================
+    // ==================== الدردشة والهدايا الطائرة من مايك لمايك ====================
     function sendRoomChat(e) {
       e.preventDefault();
       const input = document.getElementById('room-chat-input');
@@ -1258,43 +1249,63 @@
     }
 
     function openGiftModal() {
+      // افتراضياً يختار أول مايك مشغول (غير مايك المستخدم الحالي) أو المالك
+      let defaultTarget = { type: 'host', index: 0, name: activeRoom.host.name, label: `المالك (${activeRoom.host.name})` };
+      const firstGuestIdx = micSlots.findIndex(s => s.user && s.user.id !== currentUser.id);
+      if (firstGuestIdx !== -1) {
+        defaultTarget = {
+          type: 'mic',
+          index: firstGuestIdx,
+          name: micSlots[firstGuestIdx].user.name,
+          label: `مايك ${firstGuestIdx + 1} (${micSlots[firstGuestIdx].user.name})`
+        };
+      }
+      openGiftModalForTarget(defaultTarget);
+    }
+
+    function openGiftModalForTarget(targetObj) {
+      selectedTarget = targetObj;
       document.getElementById('gift-modal-coins').innerText = currentUser.coins.toLocaleString();
-      selectedRecipientName = activeRoom.host.name;
       renderRecipientsBar();
       renderGiftsGrid();
       updateTotalCostDisplay();
       document.getElementById('gift-modal').classList.remove('hidden');
     }
 
-    function closeGiftModal() {
-      document.getElementById('gift-modal').classList.add('hidden');
-    }
+    function closeGiftModal() { document.getElementById('gift-modal').classList.add('hidden'); }
 
     function renderRecipientsBar() {
       const bar = document.getElementById('gift-recipients-bar');
-      const recipients = [
-        { name: activeRoom.host.name, avatar: activeRoom.host.avatar }
+      // بناء قائمة بكل المايكات المتاحة في الغرفة (المالك + كل المايكات من 1 إلى 25)
+      const targets = [
+        { type: 'host', index: 0, name: activeRoom.host.name, label: `👑 المالك` }
       ];
-      micSlots.forEach(s => {
-        if (s.user && s.user.name !== currentUser.name) {
-          recipients.push({ name: s.user.name, avatar: s.user.avatar });
-        }
-      });
-      recipients.push({ name: 'كل الغرفة', avatar: '✨' });
 
-      bar.innerHTML = `<span class="text-[10px] text-purple-300 shrink-0">إلى:</span>` + recipients.map(r => {
-        const active = selectedRecipientName === r.name;
+      micSlots.forEach((s, idx) => {
+        // لا نعرض مايك المرسل نفسه كهدف
+        if (s.user && s.user.id === currentUser.id) return;
+        const occupantName = s.user ? s.user.name : 'فارغ';
+        targets.push({
+          type: 'mic',
+          index: idx,
+          name: occupantName,
+          label: `🎙️ مايك ${idx + 1}${s.user ? ' (' + s.user.name + ')' : ''}`
+        });
+      });
+
+      bar.innerHTML = `<span class="text-[10px] text-purple-300 shrink-0">إلى:</span>` + targets.map(t => {
+        const isSelected = selectedTarget.type === t.type && selectedTarget.index === t.index;
+        const targetJson = JSON.stringify(t).replace(/"/g, '&quot;');
         return `
-          <button onclick="selectRecipient('${r.name}')" class="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold transition ${active ? 'gold-gradient text-[#1A0833]' : 'bg-[#2A0D4E] text-purple-200 border border-purple-500/30'}">
-            <span>${r.avatar}</span>
-            <span>${r.name}</span>
+          <button onclick="selectRecipientTarget(${targetJson})" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold transition ${isSelected ? 'gold-gradient text-[#1A0833]' : 'bg-[#2A0D4E] text-purple-200 border border-purple-500/30'}">
+            ${t.label}
           </button>
         `;
       }).join('');
     }
 
-    function selectRecipient(name) {
-      selectedRecipientName = name;
+    function selectRecipientTarget(targetObj) {
+      selectedTarget = targetObj;
       renderRecipientsBar();
     }
 
@@ -1348,6 +1359,68 @@
       document.getElementById('send-gift-total-cost').innerText = `(${total.toLocaleString()} 🪙)`;
     }
 
+    // ==================== أنيميشن طيران الهدية من مايك المرسل إلى مايك المستلم ====================
+    function animateGiftFlight(giftSvg, fromEl, toEl, onArrive) {
+      const container = document.getElementById('active-room-screen');
+      const layer = document.getElementById('flying-gift-layer');
+      if (!container || !layer || !fromEl || !toEl) return;
+
+      const cRect = container.getBoundingClientRect();
+      const fRect = fromEl.getBoundingClientRect();
+      const tRect = toEl.getBoundingClientRect();
+
+      const startX = (fRect.left - cRect.left) + fRect.width / 2;
+      const startY = (fRect.top - cRect.top) + fRect.height / 2;
+      const endX = (tRect.left - cRect.left) + tRect.width / 2;
+      const endY = (tRect.top - cRect.top) + tRect.height / 2;
+
+      // نقطة انحناء في المنتصف لعمل مسار قوسي احترافي
+      const midX = (startX + endX) / 2 + (startX < endX ? -35 : 35);
+      const midY = Math.min(startY, endY) - 45;
+
+      // رسم خط مسار ضوئي ذهبي متقطع بين المايكين
+      const svgNS = "http://www.w3.org/2000/svg";
+      const trailSvg = document.createElementNS(svgNS, "svg");
+      trailSvg.setAttribute("class", "absolute inset-0 w-full h-full pointer-events-none");
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", `M ${startX} ${startY} Q ${midX} ${midY} ${endX} ${endY}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", "#FFD700");
+      path.setAttribute("stroke-width", "2.5");
+      path.setAttribute("stroke-dasharray", "6 6");
+      path.setAttribute("opacity", "0.75");
+      trailSvg.appendChild(path);
+      layer.appendChild(trailSvg);
+
+      // عنصر الهدية الطائرة
+      const flyer = document.createElement('div');
+      flyer.className = 'absolute z-50 flex items-center justify-center pointer-events-none';
+      flyer.style.width = '56px';
+      flyer.style.height = '56px';
+      flyer.style.left = (startX - 28) + 'px';
+      flyer.style.top = (startY - 28) + 'px';
+      flyer.innerHTML = giftSvg.replace('w-11 h-11', 'w-14 h-14');
+      layer.appendChild(flyer);
+
+      // تحريك الهدية على المسار المنحني
+      const anim = flyer.animate([
+        { transform: 'translate(0px, 0px) scale(0.6)', opacity: 0.9 },
+        { transform: `translate(${midX - startX}px, ${midY - startY}px) scale(1.35)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${endX - startX}px, ${endY - startY}px) scale(1.15)`, opacity: 1, offset: 0.88 },
+        { transform: `translate(${endX - startX}px, ${endY - startY}px) scale(0.3)`, opacity: 0 }
+      ], {
+        duration: 1350,
+        easing: 'cubic-bezier(0.25, 0.9, 0.35, 1)',
+        fill: 'forwards'
+      });
+
+      anim.onfinish = () => {
+        flyer.remove();
+        trailSvg.remove();
+        if (onArrive) onArrive();
+      };
+    }
+
     function confirmSendSelectedGift() {
       const gift = GIFTS_CATALOG.find(g => g.id === selectedGiftId);
       if (!gift) return;
@@ -1363,22 +1436,47 @@
       loadUserToUI(currentUser);
       closeGiftModal();
 
-      const overlay = document.getElementById('gift-overlay');
-      const animBox = document.getElementById('gift-anim-box');
-      document.getElementById('gift-anim-svg').innerHTML = gift.svg.replace('w-11 h-11', 'w-20 h-20');
-      document.getElementById('gift-anim-sender').innerText = `${currentUser.name} ➔ ${selectedRecipientName}`;
-      document.getElementById('gift-anim-text').innerText = `${gift.name} x${giftMultiplier}`;
-      
-      overlay.classList.remove('hidden');
-      animBox.classList.remove('gift-stage');
-      void animBox.offsetWidth;
-      animBox.classList.add('gift-stage');
+      // 1. تحديد نقطة الانطلاق (مايك المرسل إذا كان صاعداً على مايك، وإلا زر الهدايا)
+      const senderMicIdx = micSlots.findIndex(s => s.user && s.user.id === currentUser.id);
+      const fromEl = senderMicIdx !== -1 
+        ? document.getElementById(`mic-node-${senderMicIdx}`) 
+        : document.getElementById('room-gift-btn');
+      const senderLocationText = senderMicIdx !== -1 ? `مايك ${senderMicIdx + 1}` : 'المستمعين';
+
+      // 2. تحديد نقطة الوصول (مايك المستلم)
+      const toEl = selectedTarget.type === 'host' 
+        ? document.getElementById('mic-node-host') 
+        : document.getElementById(`mic-node-${selectedTarget.index}`);
+      const receiverLocationText = selectedTarget.type === 'host' 
+        ? `المالك (${activeRoom.host.name})` 
+        : `مايك ${selectedTarget.index + 1}`;
+
+      // 3. تشغيل طيران الهدية من مايك المرسل إلى مايك المستلم
+      animateGiftFlight(gift.svg, fromEl, toEl, () => {
+        if (toEl) {
+          toEl.classList.remove('mic-gift-hit');
+          void toEl.offsetWidth;
+          toEl.classList.add('mic-gift-hit');
+        }
+      });
+
+      // 4. إظهار شريط الإشعار العلوي بمسار الهدية
+      const bannerOverlay = document.getElementById('gift-banner-overlay');
+      const bannerCard = document.getElementById('gift-banner-card');
+      document.getElementById('gift-banner-icon').innerHTML = gift.svg.replace('w-11 h-11', 'w-8 h-8');
+      document.getElementById('gift-banner-route').innerText = `من ${senderLocationText} (${currentUser.name}) ➔ إلى ${receiverLocationText}`;
+      document.getElementById('gift-banner-title').innerText = `${gift.name} x${giftMultiplier}`;
+
+      bannerOverlay.classList.remove('hidden');
+      bannerCard.classList.remove('gift-banner-anim');
+      void bannerCard.offsetWidth;
+      bannerCard.classList.add('gift-banner-anim');
 
       setTimeout(() => {
-        overlay.classList.add('hidden');
+        bannerOverlay.classList.add('hidden');
       }, 3200);
 
-      appendSystemChat(`✨ أرسل <b>${currentUser.name}</b> إلى <b class="text-[#FFD700]">${selectedRecipientName}</b> هدية <b class="text-[#FFD700]">${gift.name} (x${giftMultiplier})</b>!`);
+      appendSystemChat(`🎁 طارت هدية <b class="text-[#FFD700]">${gift.name} (x${giftMultiplier})</b> من <b>${senderLocationText}</b> إلى <b class="text-[#FFD700]">${receiverLocationText}</b>!`);
     }
   </script>
 </body>
