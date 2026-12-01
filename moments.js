@@ -9,77 +9,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      font-family: 'Cairo', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-    html, body {
-      height: 100%;
-      min-height: 100dvh;
-      background-color: #0D041A;
-      color: #FFFFFF;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-      user-select: none;
-    }
-    .royal-bg {
-      background: linear-gradient(180deg, #16072B 0%, #0D041A 100%);
-    }
-    .royal-card {
-      background: linear-gradient(145deg, rgba(42, 13, 78, 0.82), rgba(20, 6, 40, 0.94));
-      border: 1px solid rgba(245, 184, 46, 0.28);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    }
-    .gold-gradient {
-      background: linear-gradient(135deg, #FFD700 0%, #F5B82E 50%, #D99B16 100%);
-    }
-    .gold-text {
-      background: linear-gradient(180deg, #FFF5B8 0%, #FFD700 50%, #D99614 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .neon-purple-glow {
-      box-shadow: 0 0 16px rgba(176, 38, 255, 0.5);
-    }
-    .gold-glow {
-      box-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
-    }
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.85; }
-      70% { transform: scale(1.2); opacity: 0; }
-      100% { transform: scale(1.2); opacity: 0; }
-    }
-    .mic-speaking::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 9999px;
-      border: 2px solid #FFD700;
-      animation: pulseRing 1.5s infinite;
-    }
-    @keyframes royalBannerFade {
-      0% { transform: translateY(20px) scale(0.9); opacity: 0; }
-      15% { transform: translateY(0) scale(1); opacity: 1; }
-      85% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-15px) scale(0.95); opacity: 0; }
-    }
-    .gift-banner-anim {
-      animation: royalBannerFade 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes targetHitPulse {
-      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.95); }
-      50% { transform: scale(1.25); box-shadow: 0 0 25px 10px rgba(255, 215, 0, 0.8); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
-    }
-    .mic-gift-hit {
-      animation: targetHitPulse 1s ease-out 2;
-      border-color: #FFD700 !important;
-    }
-    ::-webkit-scrollbar {
-      display: none;
-    }
+    * { font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body { height: 100%; min-height: 100dvh; background-color: #0D041A; color: #FFFFFF; margin: 0; padding: 0; overflow-x: hidden; user-select: none; }
+    .royal-bg { background: linear-gradient(180deg, #16072B 0%, #0D041A 100%); }
+    .royal-card { background: linear-gradient(145deg, rgba(42, 13, 78, 0.82), rgba(20, 6, 40, 0.94)); border: 1px solid rgba(245, 184, 46, 0.28); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); }
+    .gold-gradient { background: linear-gradient(135deg, #FFD700 0%, #F5B82E 50%, #D99B16 100%); }
+    .gold-text { background: linear-gradient(180deg, #FFF5B8 0%, #FFD700 50%, #D99614 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .neon-purple-glow { box-shadow: 0 0 16px rgba(176, 38, 255, 0.5); }
+    .gold-glow { box-shadow: 0 0 18px rgba(255, 215, 0, 0.4); }
+    @keyframes pulseRing { 0% { transform: scale(0.95); opacity: 0.85; } 70% { transform: scale(1.2); opacity: 0; } 100% { transform: scale(1.2); opacity: 0; } }
+    .mic-speaking::after { content: ''; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid #FFD700; animation: pulseRing 1.5s infinite; }
+    @keyframes royalBannerFade { 0% { transform: translateY(20px) scale(0.9); opacity: 0; } 15% { transform: translateY(0) scale(1); opacity: 1; } 85% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-15px) scale(0.95); opacity: 0; } }
+    .gift-banner-anim { animation: royalBannerFade 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes targetHitPulse { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.95); } 50% { transform: scale(1.25); box-shadow: 0 0 25px 10px rgba(255, 215, 0, 0.8); } 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); } }
+    .mic-gift-hit { animation: targetHitPulse 1s ease-out 2; border-color: #FFD700 !important; }
+    ::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body class="royal-bg flex justify-center">
@@ -117,28 +61,23 @@
       </div>
     </div>
 
-    <!-- نافذة إدخال رقم الهاتف وكود OTP -->
+    <!-- نافذة الهاتف -->
     <div id="phone-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="royal-card w-full max-w-sm rounded-3xl p-6 relative">
         <button onclick="closePhoneModal()" class="absolute top-4 left-4 text-purple-300 text-xl font-bold">✕</button>
         <h3 class="text-xl font-extrabold gold-text text-center mb-2">الدخول برقم الهاتف</h3>
-        <p class="text-xs text-purple-200 text-center mb-5">أدخل رقم هاتفك لإرسال كود التفعيل</p>
-        
         <div id="phone-step-1">
           <div class="flex gap-2 mb-4" dir="ltr">
             <select class="bg-[#1A0733] border border-[#F5B82E]/40 rounded-xl px-3 py-3 text-white text-sm font-bold outline-none">
               <option value="+20">🇪🇬 +20</option>
               <option value="+966">🇸🇦 +966</option>
               <option value="+971">🇦🇪 +971</option>
-              <option value="+965">🇰🇼 +965</option>
             </select>
-            <input id="phone-input" type="tel" placeholder="10xxxxxxxx" class="flex-1 bg-[#1A0733] border border-[#F5B82E]/40 rounded-xl px-4 py-3 text-white text-sm outline-none focus:border-[#FFD700]" />
+            <input id="phone-input" type="tel" placeholder="10xxxxxxxx" class="flex-1 bg-[#1A0733] border border-[#F5B82E]/40 rounded-xl px-4 py-3 text-white text-sm outline-none" />
           </div>
           <button onclick="sendOtp()" class="w-full py-3 rounded-xl gold-gradient text-[#1A0833] font-extrabold text-sm">إرسال كود التحقق</button>
         </div>
-
         <div id="phone-step-2" class="hidden">
-          <p class="text-xs text-center text-emerald-400 mb-3">تم إرسال الكود (أدخل أي 6 أرقام للتجربة)</p>
           <input id="otp-input" type="number" placeholder="123456" class="w-full text-center tracking-[0.5em] bg-[#1A0733] border border-[#FFD700] rounded-xl py-3 text-white font-bold text-lg mb-4 outline-none" />
           <button onclick="verifyOtp()" class="w-full py-3 rounded-xl gold-gradient text-[#1A0833] font-extrabold text-sm">تأكيد ودخول</button>
         </div>
@@ -154,23 +93,19 @@
           </div>
         </div>
         <h2 class="text-xl font-black text-center gold-text">أهلاً بك في حكاوي كوين</h2>
-        <p class="text-xs text-purple-200 text-center mt-1">أكمل ملفك الشخصي للحصول على 5,000 كوينز هدية ترحيبية</p>
-
         <div class="mt-4">
           <label class="block text-xs font-bold text-[#FFD700] mb-2">اختر صورتك الرمزية:</label>
-          <div class="grid grid-cols-4 gap-3" id="avatar-grid">
-            <button type="button" onclick="selectAvatar('👑', this)" class="avatar-btn selected-avatar aspect-square rounded-2xl bg-[#2A0D4E] border-2 border-[#FFD700] flex items-center justify-center text-2xl">👑</button>
+          <div class="grid grid-cols-4 gap-3">
+            <button type="button" onclick="selectAvatar('👑', this)" class="avatar-btn aspect-square rounded-2xl bg-[#2A0D4E] border-2 border-[#FFD700] flex items-center justify-center text-2xl">👑</button>
             <button type="button" onclick="selectAvatar('🦁', this)" class="avatar-btn aspect-square rounded-2xl bg-[#2A0D4E] border border-purple-500/30 flex items-center justify-center text-2xl">🦁</button>
             <button type="button" onclick="selectAvatar('🦋', this)" class="avatar-btn aspect-square rounded-2xl bg-[#2A0D4E] border border-purple-500/30 flex items-center justify-center text-2xl">🦋</button>
             <button type="button" onclick="selectAvatar('🦅', this)" class="avatar-btn aspect-square rounded-2xl bg-[#2A0D4E] border border-purple-500/30 flex items-center justify-center text-2xl">🦅</button>
           </div>
         </div>
-
         <div class="mt-4">
           <label class="block text-xs font-bold text-[#FFD700] mb-1.5">الاسم المستعار:</label>
-          <input id="nickname-input" type="text" placeholder="اكتب اسمك هنا..." class="w-full bg-[#1C0836] border border-[#F5B82E]/40 rounded-2xl px-4 py-3 text-white text-sm outline-none focus:border-[#FFD700]" />
+          <input id="nickname-input" type="text" placeholder="اكتب اسمك هنا..." class="w-full bg-[#1C0836] border border-[#F5B82E]/40 rounded-2xl px-4 py-3 text-white text-sm outline-none" />
         </div>
-
         <div class="mt-4">
           <label class="block text-xs font-bold text-[#FFD700] mb-1.5">النوع:</label>
           <div class="grid grid-cols-2 gap-3">
@@ -179,15 +114,11 @@
           </div>
         </div>
       </div>
-
-      <button onclick="completeSetup()" class="w-full py-3.5 rounded-2xl gold-gradient text-[#1A0833] font-black text-sm gold-glow active:scale-95 transition mt-4">
-        ابدأ الآن واستلم 5,000 كوينز 🎁
-      </button>
+      <button onclick="completeSetup()" class="w-full py-3.5 rounded-2xl gold-gradient text-[#1A0833] font-black text-sm gold-glow mt-4">ابدأ الآن واستلم 5,000 كوينز 🎁</button>
     </div>
 
-    <!-- ==================== 3. التطبيق الرئيسي (Main Shell) ==================== -->
+    <!-- ==================== 3. التطبيق الرئيسي ==================== -->
     <div id="main-app" class="hidden flex-1 flex flex-col h-[100dvh] overflow-hidden">
-      
       <header class="w-full px-3 py-2 bg-[#16062C]/95 border-b border-[#F5B82E]/25 flex items-center justify-between z-30 shrink-0">
         <div class="flex items-center gap-2">
           <div class="w-9 h-9 rounded-full p-[1.5px] gold-gradient gold-glow shrink-0 overflow-hidden">
@@ -198,26 +129,22 @@
             <p class="text-[10px] text-purple-300" id="header-user-id">ID: 1000000</p>
           </div>
         </div>
-
         <div class="flex items-center gap-2">
-          <button onclick="addFreeCoins()" title="اضغط لشحن 2,000 كوينز للتجربة" class="flex items-center gap-1.5 bg-[#260B47] border border-[#FFD700]/40 px-2.5 py-1 rounded-full active:scale-95 transition">
+          <button onclick="addFreeCoins()" title="شحن مجاني للتجربة" class="flex items-center gap-1.5 bg-[#260B47] border border-[#FFD700]/40 px-2.5 py-1 rounded-full active:scale-95 transition">
             <span class="text-xs">🪙</span>
             <span id="header-coins" class="text-xs font-extrabold text-[#FFD700]">5,000</span>
             <span class="text-[10px] bg-[#FFD700] text-[#1A0833] font-black w-3.5 h-3.5 rounded-full flex items-center justify-center">+</span>
           </button>
-          <button class="w-8 h-8 rounded-full bg-[#260B47] border border-purple-500/30 flex items-center justify-center text-sm relative">
+          <button id="header-bell-btn" onclick="openMomentsNotifModal()" class="w-8 h-8 rounded-full bg-[#260B47] border border-purple-500/30 flex items-center justify-center text-sm relative">
             🔔
-            <span class="w-2 h-2 rounded-full bg-[#B026FF] absolute top-1.5 right-1.5"></span>
+            <span id="header-bell-badge" class="hidden w-2 h-2 rounded-full bg-[#B026FF] absolute top-1.5 right-1.5"></span>
           </button>
         </div>
       </header>
 
       <main class="flex-1 overflow-y-auto pb-20 px-3 pt-2.5">
-
         <!-- 1. شاشة الغرف الصوتية -->
         <section id="tab-rooms" class="tab-content space-y-2.5">
-          
-          <!-- بانر الإعلانات المتحرك -->
           <div class="relative w-full h-24 rounded-2xl overflow-hidden border border-[#F5B82E]/40 shadow-lg">
             <div class="banner-slide absolute inset-0 transition-opacity duration-500 opacity-100 bg-gradient-to-l from-[#3A1070] via-[#220842] to-[#120424] flex items-center justify-between px-4">
               <div class="z-10 max-w-[65%]">
@@ -227,7 +154,6 @@
               </div>
               <img src="welcome_bg.png.png" class="w-20 h-20 rounded-full object-cover object-top border-2 border-[#FFD700] gold-glow shrink-0" />
             </div>
-
             <div class="banner-slide absolute inset-0 transition-opacity duration-500 opacity-0 bg-gradient-to-l from-[#4A1259] via-[#26093B] to-[#120424] flex items-center justify-between px-4">
               <div class="z-10 max-w-[70%]">
                 <span class="inline-block bg-[#B026FF] text-white text-[9px] font-black px-2 py-0.5 rounded-full mb-1">🎁 عرض خاص</span>
@@ -236,7 +162,6 @@
               </div>
               <div class="text-4xl">💎</div>
             </div>
-
             <div class="banner-slide absolute inset-0 transition-opacity duration-500 opacity-0 bg-gradient-to-l from-[#1D2B64] via-[#240B44] to-[#120424] flex items-center justify-between px-4">
               <div class="z-10 max-w-[70%]">
                 <span class="inline-block bg-emerald-500 text-black text-[9px] font-black px-2 py-0.5 rounded-full mb-1">🎙️ انضم الآن</span>
@@ -245,7 +170,6 @@
               </div>
               <div class="text-4xl">👑</div>
             </div>
-
             <div class="absolute bottom-1.5 inset-x-0 flex justify-center gap-1.5 z-20">
               <button onclick="setBanner(0)" class="banner-dot w-4 h-1 rounded-full bg-[#FFD700] transition-all"></button>
               <button onclick="setBanner(1)" class="banner-dot w-1.5 h-1 rounded-full bg-white/40 transition-all"></button>
@@ -253,7 +177,6 @@
             </div>
           </div>
 
-          <!-- شريط التصنيفات + زر إنشاء غرفة -->
           <div class="flex items-center justify-between gap-2">
             <div class="flex gap-1.5 overflow-x-auto py-0.5">
               <button onclick="filterRooms('الكل', this)" class="cat-btn px-3 py-1 rounded-full gold-gradient text-[#1A0833] text-xs font-extrabold shrink-0">الكل</button>
@@ -262,12 +185,9 @@
               <button onclick="filterRooms('مسابقات', this)" class="cat-btn px-3 py-1 rounded-full bg-[#240B44] border border-purple-500/30 text-purple-200 text-xs font-semibold shrink-0">مسابقات 🏆</button>
             </div>
             <button onclick="openCreateRoomModal()" class="shrink-0 px-3 py-1.5 rounded-xl gold-gradient text-[#1A0833] text-xs font-black flex items-center gap-1 gold-glow active:scale-95 transition">
-              <span>+</span>
-              <span>إنشاء غرفة</span>
+              <span>+</span><span>إنشاء غرفة</span>
             </button>
           </div>
-
-          <!-- شبكة الغرف الحية -->
           <div id="rooms-grid" class="grid grid-cols-2 gap-2.5"></div>
         </section>
 
@@ -328,7 +248,6 @@
             </button>
           </div>
         </section>
-
       </main>
 
       <!-- الشريط السفلي الثابت بالـ 6 أيقونات -->
@@ -417,15 +336,12 @@
     <!-- ==================== 5. شاشة الغرفة الصوتية من الداخل ==================== -->
     <div id="active-room-screen" class="hidden fixed inset-0 z-50 w-full max-w-md mx-auto h-[100dvh] flex flex-col justify-between bg-gradient-to-b from-[#230945] via-[#130426] to-[#090212] overflow-hidden transition-all duration-500">
       
-      <!-- خلفية الغرفة الديناميكية -->
       <div id="room-bg-layer" class="absolute inset-0 pointer-events-none transition-all duration-500">
         <img id="room-bg-image" src="welcome_bg.png.png" class="w-full h-full object-cover opacity-15" />
       </div>
 
-      <!-- طبقة مسار طيران الهدايا بين المايكات -->
       <div id="flying-gift-layer" class="absolute inset-0 z-50 pointer-events-none overflow-hidden"></div>
 
-      <!-- إشعار علوي أنيق يوضح مسار الهدية -->
       <div id="gift-banner-overlay" class="hidden absolute top-16 inset-x-3 z-40 pointer-events-none flex justify-center">
         <div id="gift-banner-card" class="gift-banner-anim flex items-center gap-2.5 bg-gradient-to-l from-[#3B1073]/95 via-[#220742]/95 to-[#3B1073]/95 border border-[#FFD700] rounded-full px-4 py-1.5 shadow-[0_0_25px_rgba(255,215,0,0.5)]">
           <div id="gift-banner-icon" class="w-8 h-8 flex items-center justify-center shrink-0"></div>
@@ -436,7 +352,6 @@
         </div>
       </div>
 
-      <!-- الهيدر العلوي للغرفة + زر الإعدادات ⚙️ -->
       <div class="relative z-10 px-3 pt-2.5 pb-2 flex items-center justify-between border-b border-[#F5B82E]/20 bg-[#140526]/75 backdrop-blur-md shrink-0">
         <div class="flex items-center gap-2 overflow-hidden">
           <div class="w-9 h-9 rounded-xl p-[1.5px] gold-gradient shrink-0 overflow-hidden">
@@ -467,18 +382,15 @@
         </div>
       </div>
 
-      <!-- منطقة المايكات الديناميكية -->
       <div class="relative z-10 px-2.5 py-2 flex flex-col items-center shrink-0 max-h-[48dvh] overflow-y-auto">
         <div id="host-mic-slot" class="mb-2 flex flex-col items-center"></div>
         <div id="guest-mics-grid" class="w-full grid grid-cols-5 gap-y-2 gap-x-1"></div>
       </div>
 
-      <!-- صندوق الدردشة الحية داخل الغرفة -->
       <div id="room-chat-box" class="relative z-10 flex-1 overflow-y-auto px-3 py-1.5 space-y-1.5 flex flex-col justify-end min-h-[110px]">
         <div id="room-messages-list" class="space-y-1.5 max-h-full overflow-y-auto"></div>
       </div>
 
-      <!-- الشريط السفلي للتحكم في الغرفة -->
       <div class="relative z-20 px-3 py-2 bg-[#120424]/95 border-t border-[#F5B82E]/25 flex items-center gap-2 shrink-0">
         <form onsubmit="sendRoomChat(event)" class="flex-1 flex items-center bg-[#230945] border border-purple-500/30 rounded-full px-3 py-1.5">
           <input id="room-chat-input" type="text" placeholder="اكتب رسالة للغرفة..." class="flex-1 bg-transparent text-white text-xs outline-none" />
@@ -496,7 +408,7 @@
         </button>
       </div>
 
-      <!-- ==================== لوحة إعدادات الغرفة الملكية (⚙️) ==================== -->
+      <!-- لوحة إعدادات الغرفة الملكية (⚙️) -->
       <div id="room-settings-modal" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex items-end justify-center">
         <div class="w-full bg-gradient-to-b from-[#210940] to-[#110324] border-t-2 border-[#FFD700] rounded-t-3xl p-4 max-h-[85dvh] overflow-y-auto space-y-4">
           <div class="flex items-center justify-between border-b border-purple-500/20 pb-2.5">
@@ -546,9 +458,8 @@
         </div>
       </div>
 
-      <!-- ==================== صندوق الهدايا الـ 3D الفخم ==================== -->
+      <!-- صندوق الهدايا الـ 3D الفخم -->
       <div id="gift-modal" class="hidden absolute inset-x-0 bottom-0 z-30 bg-gradient-to-b from-[#1E083B] to-[#110324] backdrop-blur-xl border-t-2 border-[#FFD700]/60 rounded-t-3xl p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.8)]">
-        
         <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-purple-500/20">
           <div class="flex items-center gap-1.5 overflow-x-auto" id="gift-recipients-bar"></div>
           <button onclick="closeGiftModal()" class="w-7 h-7 rounded-full bg-white/10 text-purple-200 text-xs font-bold shrink-0 flex items-center justify-center">✕</button>
@@ -579,7 +490,6 @@
             <span id="send-gift-total-cost" class="bg-[#1A0833]/15 px-2 py-0.5 rounded-full text-[11px]">(10 🪙)</span>
           </button>
         </div>
-
       </div>
 
     </div>
